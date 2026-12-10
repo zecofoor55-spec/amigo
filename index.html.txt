@@ -1,204 +1,947 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>????? ???? ?????????? ???????</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;700;800&display=swap" rel="stylesheet">
-  
-  <style>
-    body {
-      font-family: 'Changa', sans-serif;
-      background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f172a 100%);
-      min-height: 100vh;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #f1f5f9;
-    }
-    
-    .poster {
-      width: 100%;
-      max-width: 100%;
-      background: linear-gradient(180deg, #0f1419 0%, #1a2247 40%, #16213e 100%);
-      border-radius: 0;
-      overflow: hidden;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.85), 0 0 60px rgba(34,197,94,0.2);
-      position: relative;
-      border: 1px solid rgba(34,197,94,0.25);
-      min-height: 100vh;
-    }
-    
-    .content {
-      padding: 40px 20px 80px;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-    
-    .tag {
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-      color: #1f2937;
-      font-weight: 900;
-      padding: 12px 32px;
-      border-radius: 9999px;
-      font-size: 1.15rem;
-      display: inline-block;
-      margin: 0 auto 20px;
-      box-shadow: 0 10px 25px rgba(251, 191, 36, 0.4);
-      letter-spacing: 1px;
-    }
-    
-    .description {
-      font-size: 19px;
-      line-height: 1.4;
-      text-align: center;
-      color: #fcd34d;
-      font-weight: 700;
-    }
-    
-    .checkbox-item {
-      background: linear-gradient(135deg, rgba(251, 146, 60, 0.08) 0%, rgba(34,197,94,0.08) 100%);
-      padding: 18px 20px;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      border: 1.5px solid rgba(34,197,94,0.2);
-      transition: all 0.3s ease;
-      width: 100%;
-    }
-    
-    .checkbox-item:hover {
-      background: linear-gradient(135deg, rgba(251, 146, 60, 0.15) 0%, rgba(34,197,94,0.15) 100%);
-      border-color: #22c55e;
-      transform: translateX(-5px);
-    }
-    
-    .buttons-container {
-      display: flex;
-      gap: 12px;
-      width: 100%;
-    }
-    
-    .social-btn {
-      flex: 1;
-      padding: 18px 16px;
-      border-radius: 18px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-      transition: all 0.3s ease;
-      text-decoration: none;
-      opacity: 0.45;
-      pointer-events: none;
-    }
-    
-    .social-btn.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    
-    .social-btn:hover {
-      transform: translateY(-4px);
-    }
-    
-    .whatsapp-btn {
-      background: linear-gradient(135deg, #25D366 0%, #1da853 100%);
-      color: white;
-    }
-    
-    .messenger-btn {
-      background: linear-gradient(135deg, #0084FF 0%, #0066CC 100%);
-      color: white;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AMIGO | أميجو</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Roboto+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['"Roboto Mono"', 'ui-monospace', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #F7F9F8;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        .amigo-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8E6;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+        }
+        .code-field {
+            background-color: #F8FAFC;
+            border: 1.5px solid #CBD5E1;
+            color: #0F172A;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .code-field:focus {
+            background-color: #FFFFFF;
+            border-color: #00897B;
+            box-shadow: 0 0 0 3px rgba(0, 137, 123, 0.16);
+            outline: none;
+        }
+        .btn-primary {
+            background-color: #00897B;
+            color: #FFFFFF;
+            transition: background-color 0.18s ease, transform 0.1s ease;
+        }
+        .btn-primary:hover {
+            background-color: #00695C;
+        }
+        .btn-camera-wrap {
+            position: relative;
+            overflow: hidden;
+            background-color: #E0F2F1;
+            border: 1.5px solid #80CBC4;
+            color: #00695C;
+            transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
+        }
+        .btn-camera-wrap:hover, .btn-camera-wrap.drag-over {
+            background-color: #B2DFDB;
+            border-color: #00897B;
+        }
+        .direct-file-overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 100px;
+        }
+    </style>
 </head>
-<body>
-  <div class="poster">
-    <div class="content">
-      
-      <!-- Header -->
-      <div class="text-center">
-        <div class="tag">????? ???? ?????????? ???????</div>
-        <p class="description">????? ????? ???</p>
-      </div>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#00897B] selection:text-white">
 
-      <!-- Checkboxes -->
-      <div class="flex flex-col gap-4">
-        <label class="checkbox-item cursor-pointer">
-          <input type="checkbox" class="w-6 h-6 accent-green-500 flex-shrink-0">
-          <span class="text-base font-medium flex-1">???? ?????? ????</span>
-        </label>
-        
-        <label class="checkbox-item cursor-pointer">
-          <input type="checkbox" class="w-6 h-6 accent-green-500 flex-shrink-0">
-          <span class="text-base font-medium flex-1">????? - ?????? - ???? ???? - ???? ??????? ?????</span>
-        </label>
-        
-        <label class="checkbox-item cursor-pointer">
-          <input type="checkbox" class="w-6 h-6 accent-green-500 flex-shrink-0">
-          <span class="text-base font-medium flex-1">???????? ????? ?????? ?? ????? ?? ??? ???????</span>
-        </label>
-        
-        <label class="checkbox-item cursor-pointer">
-          <input type="checkbox" class="w-6 h-6 accent-green-500 flex-shrink-0">
-          <span class="text-base font-medium flex-1">?????? ??????? ?????</span>
-        </label>
-        
-        <label class="checkbox-item cursor-pointer">
-          <input type="checkbox" class="w-6 h-6 accent-green-500 flex-shrink-0">
-          <span class="text-base font-medium flex-1">????</span>
-        </label>
-      </div>
-
-      <!-- Social Buttons -->
-      <div class="buttons-container">
-        <a href="https://wa.me/201060193768" id="whatsappBtn" target="_blank" 
-           class="social-btn whatsapp-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
-          ??????
-        </a>
-
-        <a href="https://m.me/862439410285397" id="messengerBtn" target="_blank" 
-           class="social-btn messenger-btn">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="1" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2C6.48 2 2 6.59 2 12.253C2 15.88 4.12 19.03 7.5 20.75L8 21.5V23C8 23.55 8.45 24 9 24C9.55 24 10 23.55 10 23V21.5L10.5 21C13.88 19.28 16 16.13 16 12.253C16 6.59 11.52 2 6 2H12Z" fill="white"/>
-            <path d="M12 2C17.52 2 22 6.59 22 12.253C22 15.88 19.88 19.03 16.5 20.75L16 21.5V23C16 23.55 15.55 24 15 24C14.45 24 14 23.55 14 23V21.5L13.5 21C10.12 19.28 8 16.13 8 12.253C8 6.59 12.48 2 18 2H12Z" fill="#0084FF"/>
-            <path d="M8 13.5L10.5 11L13 13.5L15.5 11L18 13.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          ??????
-        </a>
-      </div>
-
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-2.5 rounded-full bg-[#1E293B] text-white shadow-lg pointer-events-none">
+        <span id="toastMessage" class="text-xs sm:text-sm font-bold"></span>
     </div>
-  </div>
 
-  <script>
-    lucide.createIcons();
+    <header class="w-full bg-[#00897B] text-white shadow-md sticky top-0 z-40 select-none">
+        <div class="max-w-2xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center">
+                    <span class="font-mono font-bold text-xl text-white">A</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <h1 class="text-xl sm:text-2xl font-black font-mono tracking-wider text-white" dir="ltr">AMIGO</h1>
+                    <span class="text-white/50 font-light">|</span>
+                    <span class="text-lg sm:text-xl font-extrabold text-white">أميجو</span>
+                </div>
+            </div>
 
-    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-    const whatsappBtn = document.getElementById('whatsappBtn');
-    const messengerBtn = document.getElementById('messengerBtn');
+            <div class="flex items-center gap-2">
+                <button
+                    id="serverBtn"
+                    type="button"
+                    aria-label="رابط السيرفر"
+                    title="رابط السيرفر"
+                    class="h-10 px-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-extrabold text-white transition cursor-pointer active:scale-95"
+                >
+                    رابط السيرفر
+                </button>
+                <button
+                    id="fullscreenBtn"
+                    type="button"
+                    aria-label="شاشة كاملة"
+                    title="شاشة كاملة"
+                    class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center transition cursor-pointer active:scale-95"
+                >
+                    <svg id="fsEnterIcon" class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                    </svg>
+                    <svg id="fsExitIcon" class="hidden w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M15 9h4.5M15 9V4.5M15 9l5.25-5.25M9 15H4.5M9 15v4.5M9 15l-5.25 5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
 
-    function toggleButtons() {
-        const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
-        whatsappBtn.classList.toggle('active', anyChecked);
-        messengerBtn.classList.toggle('active', anyChecked);
-    }
+    <div id="serverPanel" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+        <div class="rounded-2xl p-5 w-full max-w-md space-y-3 bg-white shadow-xl">
+            <p class="font-black text-base text-slate-900">رابط السيرفر — AMIGO</p>
+            <p class="text-xs font-bold text-slate-500">إعدادات الربط خاصة بـ AMIGO | أميجو وتُحفظ على جهازك فقط.</p>
+            <input type="password" id="serverKeyInput" dir="ltr" autocomplete="off" spellcheck="false" class="w-full rounded-xl border border-slate-300 py-2.5 px-3 font-mono text-sm">
+            <p id="serverStatus" class="hidden text-xs font-bold rounded-lg px-2.5 py-2"></p>
+            <div class="flex gap-2">
+                <button id="serverCheckBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-[#00897B] hover:bg-[#00695C] text-white font-extrabold text-sm transition">تشيك</button>
+                <button id="serverSaveBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-sm transition">حفظ</button>
+                <button id="serverCloseBtn" type="button" class="py-2.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-sm transition">إغلاق</button>
+            </div>
+            <button id="serverClearBtn" type="button" class="w-full text-xs font-bold text-red-600 hover:underline">امسح الرابط من الجهاز</button>
+        </div>
+    </div>
 
-    checkboxes.forEach(cb => cb.addEventListener('change', toggleButtons));
-    toggleButtons();
-  </script>
+    <main class="w-full max-w-2xl mx-auto flex-1 flex flex-col justify-start p-4 sm:p-6 space-y-4">
+
+        <section id="searchCard" class="amigo-card rounded-2xl p-4 sm:p-5 space-y-3.5 transition-colors">
+            <div class="relative w-full flex items-center">
+                <input
+                    type="text"
+                    id="codeInput"
+                    dir="ltr"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="H9TQ53ACLTMC / KMFE60012M"
+                    class="code-field w-full rounded-xl py-3.5 px-4 pl-11 text-left font-mono text-base sm:text-xl font-bold placeholder:text-slate-400 placeholder:font-mono placeholder:text-sm sm:placeholder:text-base uppercase tracking-wider"
+                >
+                <button
+                    id="clearBtn"
+                    type="button"
+                    aria-label="مسح"
+                    class="hidden absolute left-2.5 w-7 h-7 rounded-lg bg-slate-200 hover:bg-slate-300 text-sm font-black text-slate-700 flex items-center justify-center transition cursor-pointer"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button
+                    id="searchBtn"
+                    type="button"
+                    class="btn-primary flex-1 py-3 px-6 rounded-xl font-black text-base sm:text-lg shadow-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <span>بحث</span>
+                </button>
+
+                <div id="cameraBtnWrap" class="btn-camera-wrap w-32 sm:w-36 h-12 sm:h-[52px] rounded-xl flex items-center justify-center gap-2 active:scale-[0.97] select-none">
+                    <input
+                        id="imageUpload"
+                        type="file"
+                        accept="image/*"
+                        aria-label="تصوير أو رفع صورة"
+                        class="direct-file-overlay"
+                    >
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 pointer-events-none shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span class="font-extrabold text-sm sm:text-base pointer-events-none">صورة</span>
+                </div>
+            </div>
+
+            <div id="visionPanel" class="hidden rounded-xl bg-[#F4F8F7] border border-[#CFE0DC] p-3.5 space-y-3">
+                <div class="flex flex-col sm:flex-row items-center gap-3">
+                    <div class="relative shrink-0">
+                        <img id="visionThumb" src="" alt="معاينة الشريحة" class="w-28 h-28 sm:w-24 sm:h-24 rounded-xl object-cover border-2 border-[#80CBC4] shadow-sm bg-slate-900">
+                        <button
+                            id="removeImageBtn"
+                            type="button"
+                            title="إغلاق الصورة"
+                            class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shadow hover:bg-red-600 transition cursor-pointer"
+                        >
+                            ✕
+                        </button>
+                    </div>
+
+                    <div class="flex-1 w-full space-y-2 text-center sm:text-right">
+                        <div id="visionLoading" class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2 text-[#00695C] font-bold text-xs sm:text-sm">
+                                <span id="visionStatusText">جاري قراءة الآيسي وتحديد المساحة...</span>
+                                <span id="visionPercent" class="font-mono font-black text-sm sm:text-base text-[#00897B]" dir="ltr">0%</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-[#DCE8E5] overflow-hidden" dir="ltr">
+                                <div id="visionProgressBar" class="h-full bg-[#00897B] rounded-full transition-all duration-200" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <p id="visionDoneMsg" class="hidden text-xs sm:text-sm font-bold text-slate-700 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="whatsappHomeBox" class="flex-1 w-full py-6 flex justify-center items-center">
+            <a
+                href="https://wa.me/201205880914"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="تواصل عبر واتساب 01205880914"
+                dir="ltr"
+                class="amigo-card inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-full hover:border-[#25D366] hover:bg-[#F0FDF4] transition-all duration-200 active:scale-[0.98] group"
+            >
+                <span class="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform shrink-0">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.012L2 22l5.095-1.336a9.972 9.972 0 004.936 1.305h.004c5.522 0 10.015-4.492 10.015-10.015S17.553 2 12.031 2zm5.822 14.18c-.246.693-1.436 1.324-1.985 1.404-.502.075-1.155.107-1.864-.118-.43-.136-.98-.32-1.69-.626-2.976-1.284-4.918-4.294-5.066-4.492-.148-.198-1.209-1.608-1.209-3.068s.764-2.177 1.036-2.473c.271-.296.592-.37.789-.37.198 0 .395.002.568.01.182.009.426-.069.667.509.247.593.84 2.049.914 2.198.074.148.123.321.025.519-.099.197-.148.321-.296.494-.148.173-.312.386-.445.519-.148.148-.303.309-.13.605.173.296.768 1.267 1.649 2.053 1.134 1.011 2.09 1.325 2.386 1.473.296.148.469.124.642-.074.173-.198.74-.864.938-1.161.197-.296.395-.247.666-.148.272.099 1.728.815 2.024.963.296.148.494.222.568.346.074.123.074.716-.172 1.409z"/>
+                    </svg>
+                </span>
+                <span class="font-mono font-bold text-base sm:text-lg text-slate-800 tracking-wider">01205880914</span>
+            </a>
+        </div>
+
+        <section id="resultCard" class="hidden amigo-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8E6] pb-3">
+                <div class="flex items-center gap-2 min-w-0">
+                    <h2 id="resCode" class="text-base sm:text-xl font-bold text-slate-900 font-mono break-all" dir="ltr">---</h2>
+                    <button id="copyBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#E0F2F1] hover:bg-[#B2DFDB] text-[#00695C] text-xs font-extrabold border border-[#80CBC4] transition shrink-0 cursor-pointer">نسخ</button>
+                </div>
+                <span id="resBrand" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-800 border border-slate-200 shrink-0">---</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-xl bg-[#F4F8F7] border border-[#D4E4E0] p-3.5 text-center flex flex-col justify-center space-y-1">
+                    <span class="block text-xs font-bold text-slate-600">مساحة الذاكرة (ROM)</span>
+                    <div id="resRom" class="text-lg sm:text-2xl font-bold text-[#00897B] font-mono" dir="ltr">---</div>
+                </div>
+
+                <div class="rounded-xl bg-[#F4F8F7] border border-[#D4E4E0] p-3.5 text-center flex flex-col justify-center space-y-1">
+                    <span class="block text-xs font-bold text-slate-600">الرام (RAM)</span>
+                    <div id="resRam" class="text-base sm:text-xl font-bold text-[#00897B] font-mono" dir="ltr">---</div>
+                </div>
+
+                <div id="resSortBox" class="col-span-2 rounded-xl p-4 text-center flex flex-col justify-center items-center space-y-1.5">
+                    <span class="block text-xs font-bold text-slate-600">حالة الفرز</span>
+                    <span id="resSortBadge" class="inline-block px-5 py-1.5 rounded-full text-base sm:text-lg font-black">---</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="unknownCard" class="hidden amigo-card rounded-2xl p-4 sm:p-5 border-[#F59E0B] bg-[#FFFBEB] space-y-2">
+            <div class="flex items-start gap-2.5 text-[#B45309]">
+                <svg class="w-6 h-6 shrink-0 mt-0.5 text-[#D97706]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+                <div class="space-y-1">
+                    <p id="unknownTitle" class="font-black text-sm sm:text-base text-[#92400E]">الآيسي غير مسجل أو غير واضح — لا يتم تخمين أي رقم</p>
+                    <p class="text-xs font-bold text-[#B45309]">تأكد من كتابة رقم الآيسي بالكامل أو صوّر الشريحة بوضوح.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="w-full pt-2 pb-4 text-center text-xs font-bold text-slate-500">
+            جميع الحقوق محفوظة لـ AMIGO | أميجو
+        </footer>
+
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // AMIGO | أميجو
+            const AMIGO_CHANNELS = [
+                'gemini-4-hydrogen',
+                'gemini-3.8-flash',
+                'gemini-2.5-flash-lite'
+            ];
+
+            const AMIGO_INDEX = [
+                { p: 'MTFC4GACAJCN', brand: 'Micron', rom: '4GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'MTFC8GAKAJCN', brand: 'Micron', rom: '8GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'MTFC16GAKAECN', brand: 'Micron', rom: '16GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'MTFC32GAZAQHD', brand: 'Micron', rom: '32GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'MTFC64GAJAEDN', brand: 'Micron', rom: '64GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'MTFC128GAZAQJP', brand: 'Micron', rom: '128GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'H9TQ17ABJTMC', brand: 'SK hynix', rom: '16GB', ram: '2GB (LPDDR3)', isCombo: true },
+                { p: 'H9TQ26ADFTMC', brand: 'SK hynix', rom: '32GB', ram: '3GB (LPDDR3)', isCombo: true },
+                { p: 'H9TQ52ACLTMC', brand: 'SK hynix', rom: '64GB', ram: '4GB (LPDDR3)', isCombo: true },
+                { p: 'H9TQ53ACLTMC', brand: 'SK hynix', rom: '64GB', ram: '3GB (LPDDR3)', isCombo: true },
+                { p: 'H9HQ15AFAMBD', brand: 'SK hynix', rom: '128GB', ram: '6GB (LPDDR4X)', isCombo: true },
+                { p: 'H9HQ15AJAMAD', brand: 'SK hynix', rom: '128GB', ram: '8GB (LPDDR4X)', isCombo: true },
+                { p: 'H9HQ21AFAMZDAR', brand: 'SK hynix', rom: '256GB', ram: '8GB (LPDDR4X)', isCombo: true },
+                { p: 'KMFE60012M', brand: 'Samsung', rom: '16GB', ram: '1GB (LPDDR3)', isCombo: true },
+                { p: 'KMQE60013M', brand: 'Samsung', rom: '16GB', ram: '2GB (LPDDR3)', isCombo: true },
+                { p: 'KMQD60013M', brand: 'Samsung', rom: '32GB', ram: '2GB (LPDDR3)', isCombo: true },
+                { p: 'KMDV6001DM', brand: 'Samsung', rom: '64GB', ram: '4GB (LPDDR4X)', isCombo: true },
+                { p: 'KM8V8001JM', brand: 'Samsung', rom: '128GB', ram: '8GB (LPDDR4X)', isCombo: true },
+                { p: 'KM8F9001JM', brand: 'Samsung', rom: '256GB', ram: '8GB (LPDDR5)', isCombo: true },
+                { p: 'KLMAG1JETD', brand: 'Samsung', rom: '16GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'KLMBG2JETD', brand: 'Samsung', rom: '32GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'KLMCG4JETD', brand: 'Samsung', rom: '64GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'KLMDG4UCTA', brand: 'Samsung', rom: '128GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'KLUDG4U1EA', brand: 'Samsung', rom: '128GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'KLUEG8U1EM', brand: 'Samsung', rom: '256GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'MT29VZZZBD9DQKSL', brand: 'Micron', rom: '128GB', ram: '6GB (LPDDR4X)', isCombo: true },
+                { p: 'MT29VZZZCD9GQKPR', brand: 'Micron', rom: '256GB', ram: '8GB (LPDDR4X)', isCombo: true },
+                { p: 'THGJFAT0', brand: 'Kioxia / Toshiba', rom: '128GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'THGJFAT1', brand: 'Kioxia / Toshiba', rom: '256GB', ram: 'لا يوجد (منفصلة)', isCombo: false },
+                { p: 'FLXC2004G', brand: 'Foresee / Longsys', rom: '64GB', ram: '4GB (LPDDR4X)', isCombo: true },
+                { p: 'FLXC2008G', brand: 'Foresee / Longsys', rom: '128GB', ram: '6GB (LPDDR4X)', isCombo: true }
+            ];
+
+            function cleanInputCode(raw) {
+                return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').trim();
+            }
+
+            function localAmigoLookup(raw) {
+                const cleaned = cleanInputCode(raw);
+                if (!cleaned) return null;
+                for (let i = 0; i < AMIGO_INDEX.length; i++) {
+                    const row = AMIGO_INDEX[i];
+                    if (cleaned === row.p || cleaned.startsWith(row.p)) {
+                        return {
+                            code: cleaned,
+                            brand: row.brand,
+                            rom: row.rom,
+                            ram: row.ram,
+                            isCombo: row.isCombo
+                        };
+                    }
+                }
+                return null;
+            }
+
+            function formatAmigoError(status, rawMsg) {
+                const txt = String(rawMsg || '').toLowerCase();
+                if (status === 400 || txt.includes('api key not valid') || txt.includes('invalid')) {
+                    return 'رابط السيرفر غير صحيح، راجع الرابط وأعد المحاولة.';
+                }
+                if (status === 401 || status === 403 || txt.includes('permission') || txt.includes('forbidden')) {
+                    return 'تعذّر التحقق من صلاحية رابط السيرفر، تأكد من إعدادات الرابط.';
+                }
+                if (status === 429 || txt.includes('quota') || txt.includes('rate') || txt.includes('resource_exhausted')) {
+                    return 'تم الوصول للحد المسموح حالياً، انتظر قليلاً ثم أعد المحاولة.';
+                }
+                if (status === 503 || status === 500 || txt.includes('high demand') || txt.includes('unavailable') || txt.includes('overloaded')) {
+                    return 'السيرفر عليه ضغط مؤقت الآن، يرجى المحاولة مرة أخرى بعد قليل.';
+                }
+                if (txt.includes('failed to fetch') || txt.includes('network')) {
+                    return 'تعذّر الاتصال بالإنترنت أو السيرفر، تحقق من الشبكة.';
+                }
+                return 'حدث خطأ أثناء الاتصال بالسيرفر، يرجى المحاولة مرة أخرى.';
+            }
+
+            const searchCard = document.getElementById('searchCard');
+            const codeInput = document.getElementById('codeInput');
+            const clearBtn = document.getElementById('clearBtn');
+            const searchBtn = document.getElementById('searchBtn');
+            const imageUpload = document.getElementById('imageUpload');
+            const cameraBtnWrap = document.getElementById('cameraBtnWrap');
+            const whatsappHomeBox = document.getElementById('whatsappHomeBox');
+
+            const visionPanel = document.getElementById('visionPanel');
+            const visionLoading = document.getElementById('visionLoading');
+            const visionDoneMsg = document.getElementById('visionDoneMsg');
+            const visionThumb = document.getElementById('visionThumb');
+            const removeImageBtn = document.getElementById('removeImageBtn');
+            const visionStatusText = document.getElementById('visionStatusText');
+            const visionPercent = document.getElementById('visionPercent');
+            const visionProgressBar = document.getElementById('visionProgressBar');
+
+            const resultCard = document.getElementById('resultCard');
+            const unknownCard = document.getElementById('unknownCard');
+            const unknownTitle = document.getElementById('unknownTitle');
+
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+            const fsEnterIcon = document.getElementById('fsEnterIcon');
+            const fsExitIcon = document.getElementById('fsExitIcon');
+
+            let progressTimer = null;
+            let currentProgress = 0;
+
+            function setProgress(pct, label) {
+                currentProgress = Math.max(0, Math.min(100, Math.round(pct)));
+                visionPercent.textContent = currentProgress + '%';
+                visionProgressBar.style.width = currentProgress + '%';
+                if (label) visionStatusText.textContent = label;
+            }
+
+            function startProgressSimulation() {
+                stopProgressSimulation();
+                setProgress(5, 'جاري رفع الصورة وتجهيزها...');
+                progressTimer = setInterval(() => {
+                    if (currentProgress < 35) {
+                        setProgress(currentProgress + 6, 'جاري قراءة رقم الآيسي من الصورة...');
+                    } else if (currentProgress < 75) {
+                        setProgress(currentProgress + 4, 'جاري تحديد مساحة الذاكرة والرام...');
+                    } else if (currentProgress < 92) {
+                        setProgress(currentProgress + 1, 'جاري تأكيد حالة الفرز...');
+                    }
+                }, 220);
+            }
+
+            function stopProgressSimulation() {
+                if (progressTimer) {
+                    clearInterval(progressTimer);
+                    progressTimer = null;
+                }
+            }
+
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toastMessage').textContent = msg;
+                toast.classList.remove('hidden');
+                toast.classList.add('flex');
+                clearTimeout(window._amigoToastTimer);
+                window._amigoToastTimer = setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('flex');
+                }, 2400);
+            }
+
+            function copyText(text) {
+                try {
+                    const temp = document.createElement('input');
+                    temp.value = text;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                    showToast('تم النسخ: ' + text);
+                } catch (e) {
+                    showToast(text);
+                }
+            }
+
+            function hideWhatsappHome() {
+                whatsappHomeBox.classList.add('hidden');
+            }
+
+            function syncHomeState() {
+                const hasText = codeInput.value.trim().length > 0;
+                const visionOpen = !visionPanel.classList.contains('hidden');
+                const resultOpen = !resultCard.classList.contains('hidden');
+                const unknownOpen = !unknownCard.classList.contains('hidden');
+
+                if (!hasText && !visionOpen && !resultOpen && !unknownOpen) {
+                    whatsappHomeBox.classList.remove('hidden');
+                } else {
+                    whatsappHomeBox.classList.add('hidden');
+                }
+            }
+
+            function renderResult(data) {
+                unknownCard.classList.add('hidden');
+                resultCard.classList.remove('hidden');
+                hideWhatsappHome();
+
+                document.getElementById('resCode').textContent = data.code;
+                document.getElementById('resBrand').textContent = data.brand || 'AMIGO';
+                document.getElementById('resRom').textContent = data.rom || 'غير محدد';
+                document.getElementById('resRam').textContent = data.ram || 'غير محدد';
+                document.getElementById('copyBtn').onclick = () => copyText(data.code);
+
+                const sortBox = document.getElementById('resSortBox');
+                const sortBadge = document.getElementById('resSortBadge');
+                if (data.isCombo === true) {
+                    sortBox.className = 'col-span-2 rounded-xl bg-[#E8F6F3] border border-[#A7DDD3] p-4 text-center flex flex-col justify-center items-center space-y-1.5';
+                    sortBadge.className = 'inline-block px-5 py-1.5 rounded-full text-base sm:text-lg font-black bg-[#00897B] text-white';
+                    sortBadge.textContent = 'معتمد';
+                } else {
+                    sortBox.className = 'col-span-2 rounded-xl bg-[#FEF3C7] border border-[#FCD34D] p-4 text-center flex flex-col justify-center items-center space-y-1.5';
+                    sortBadge.className = 'inline-block px-5 py-1.5 rounded-full text-base sm:text-lg font-black bg-[#D97706] text-white';
+                    sortBadge.textContent = 'غير معتمد (زجاجي)';
+                }
+            }
+
+            function renderUnknown(message) {
+                resultCard.classList.add('hidden');
+                unknownCard.classList.remove('hidden');
+                hideWhatsappHome();
+                unknownTitle.textContent = message || 'الآيسي غير مسجل أو غير واضح — لا يتم تخمين أي رقم';
+            }
+
+            const AMIGO_KEY_STORE = 'amigo_server_key';
+            const AMIGO_CH_STORE = 'amigo_server_channel';
+
+            function getAmigoKey() {
+                try { return (localStorage.getItem(AMIGO_KEY_STORE) || '').trim(); } catch (e) { return ''; }
+            }
+            function setAmigoKey(k) {
+                try { localStorage.setItem(AMIGO_KEY_STORE, k); return true; } catch (e) { return false; }
+            }
+            function clearAmigoKey() {
+                try {
+                    localStorage.removeItem(AMIGO_KEY_STORE);
+                    localStorage.removeItem(AMIGO_CH_STORE);
+                } catch (e) {}
+            }
+            function getSavedChannel() {
+                try { return (localStorage.getItem(AMIGO_CH_STORE) || '').trim(); } catch (e) { return ''; }
+            }
+            function setSavedChannel(m) {
+                try { localStorage.setItem(AMIGO_CH_STORE, m); } catch (e) {}
+            }
+
+            async function callAmigoChannel(key, channelName, parts) {
+                let res;
+                try {
+                    res = await fetch(
+                        'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(channelName) + ':generateContent',
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'x-goog-api-key': key
+                            },
+                            body: JSON.stringify({
+                                contents: [{ parts: parts }],
+                                generationConfig: {
+                                    temperature: 0,
+                                    responseMimeType: 'application/json'
+                                }
+                            })
+                        }
+                    );
+                } catch (netErr) {
+                    const err = new Error(formatAmigoError(0, netErr && netErr.message));
+                    err.status = 0;
+                    throw err;
+                }
+
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || data.error) {
+                    const rawDetail = (data.error && data.error.message) ? data.error.message : '';
+                    const err = new Error(formatAmigoError(res.status, rawDetail));
+                    err.status = res.status;
+                    throw err;
+                }
+
+                return (((data.candidates || [])[0] || {}).content || {}).parts
+                    ? data.candidates[0].content.parts.map((p) => p.text || '').join('\n').trim()
+                    : '';
+            }
+
+            async function runAmigoEngine(key, parts) {
+                const saved = getSavedChannel();
+                const ordered = [];
+                if (saved) ordered.push(saved);
+                AMIGO_CHANNELS.forEach((m) => {
+                    if (!ordered.includes(m)) ordered.push(m);
+                });
+
+                let lastError = null;
+                for (let i = 0; i < ordered.length; i++) {
+                    const channelName = ordered[i];
+                    try {
+                        const text = await callAmigoChannel(key, channelName, parts);
+                        setSavedChannel(channelName);
+                        return { text: text };
+                    } catch (err) {
+                        lastError = err;
+                        if (err && (err.status === 404 || err.status === 400 || err.status === 429 || err.status === 503 || err.status === 500)) {
+                            if (channelName === saved) setSavedChannel('');
+                            continue;
+                        }
+                        throw err;
+                    }
+                }
+                throw lastError || new Error('السيرفر عليه ضغط مؤقت الآن، يرجى المحاولة مرة أخرى بعد قليل.');
+            }
+
+            function parseAmigoPayload(text) {
+                if (!text) return null;
+                const clean = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+                try {
+                    return JSON.parse(clean);
+                } catch (e) {
+                    const match = clean.match(/\{[\s\S]*\}/);
+                    if (match) {
+                        try { return JSON.parse(match[0]); } catch (e2) { return null; }
+                    }
+                    return null;
+                }
+            }
+
+            async function identifyByAmigo(codeText, imagePayload) {
+                const key = getAmigoKey();
+                if (!key) {
+                    throw new Error('أدخل رابط السيرفر أولاً من الأعلى.');
+                }
+
+                const prompt = [
+                    'You are AMIGO, a mobile motherboard memory IC reader and classifier.',
+                    'STRICT ANTI-GUESSING RULES:',
+                    '1. NEVER guess, invent, autocomplete, or fabricate any chip part number.',
+                    '2. If an image is provided, read ONLY the exact memory IC part number clearly printed on the chip in the photo. If the part number is blurry, cut off, or unreadable, set "code": "" and "known": false.',
+                    '3. If a part number is provided or clearly read, identify its exact verified ROM storage capacity, RAM capacity, and whether it is a 2-IC combo chip (eMCP/uMCP -> isCombo: true) or standalone chip (eMMC/UFS/LPDDR -> isCombo: false).',
+                    '4. If you are not 100% certain of the exact specifications for that exact part number, set "known": false and do NOT guess.',
+                    'Return ONLY valid JSON with these exact keys:',
+                    '{"code":"exact_printed_code_only_or_empty","brand":"manufacturer_or_empty","rom":"e.g. 64GB or لا يوجد","ram":"e.g. 4GB أو لا يوجد (منفصلة)","isCombo":true_or_false,"known":true_or_false}'
+                ].join('\n');
+
+                const parts = [{ text: prompt }];
+                if (codeText) {
+                    parts.push({ text: 'Exact IC part number entered by user (do not change or guess another number): ' + codeText });
+                }
+                if (imagePayload && imagePayload.data) {
+                    parts.push({
+                        inline_data: {
+                            mime_type: imagePayload.mime,
+                            data: imagePayload.data
+                        }
+                    });
+                }
+
+                const res = await runAmigoEngine(key, parts);
+                const parsed = parseAmigoPayload(res.text);
+                return { parsed: parsed };
+            }
+
+            async function executeSearch(showUnknownIfMissing) {
+                const rawVal = codeInput.value.trim();
+                if (!rawVal) {
+                    clearBtn.classList.add('hidden');
+                    resultCard.classList.add('hidden');
+                    unknownCard.classList.add('hidden');
+                    syncHomeState();
+                    return;
+                }
+
+                clearBtn.classList.remove('hidden');
+                hideWhatsappHome();
+                const cleaned = cleanInputCode(rawVal);
+
+                const localMatch = localAmigoLookup(cleaned);
+                if (localMatch) {
+                    renderResult(localMatch);
+                    return;
+                }
+
+                const key = getAmigoKey();
+                if (key) {
+                    showToast('جاري فحص الآيسي...');
+                    try {
+                        const { parsed } = await identifyByAmigo(cleaned, null);
+                        if (parsed && parsed.known === true && parsed.rom) {
+                            renderResult({
+                                code: cleaned,
+                                brand: parsed.brand || 'AMIGO',
+                                rom: parsed.rom,
+                                ram: parsed.ram || 'لا يوجد (منفصلة)',
+                                isCombo: Boolean(parsed.isCombo)
+                            });
+                            return;
+                        }
+                    } catch (err) {
+                        showToast(err.message || 'حدث خطأ أثناء الاتصال بالسيرفر، يرجى المحاولة مرة أخرى.');
+                        return;
+                    }
+                }
+
+                if (showUnknownIfMissing && cleaned.length >= 2) {
+                    renderUnknown('رقم الآيسي (' + cleaned + ') غير مؤكد — لا يتم تخمين أي بيانات');
+                }
+            }
+
+            codeInput.addEventListener('input', () => {
+                const has = codeInput.value.trim().length > 0;
+                clearBtn.classList.toggle('hidden', !has);
+                resultCard.classList.add('hidden');
+                unknownCard.classList.add('hidden');
+                if (has) hideWhatsappHome(); else syncHomeState();
+            });
+            codeInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    executeSearch(true);
+                }
+            });
+            searchBtn.addEventListener('click', () => executeSearch(true));
+
+            function resetAll() {
+                stopProgressSimulation();
+                codeInput.value = '';
+                clearBtn.classList.add('hidden');
+                resultCard.classList.add('hidden');
+                unknownCard.classList.add('hidden');
+                visionPanel.classList.add('hidden');
+                visionThumb.src = '';
+                syncHomeState();
+            }
+
+            clearBtn.addEventListener('click', () => {
+                resetAll();
+                codeInput.focus();
+            });
+
+            removeImageBtn.addEventListener('click', () => {
+                stopProgressSimulation();
+                visionPanel.classList.add('hidden');
+                visionThumb.src = '';
+                syncHomeState();
+            });
+
+            function fileToImageData(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onprogress = (ev) => {
+                        if (ev.lengthComputable && ev.total > 0) {
+                            const readPct = Math.round((ev.loaded / ev.total) * 20);
+                            setProgress(readPct, 'جاري تحميل الصورة...');
+                        }
+                    };
+                    reader.onload = () => {
+                        const dataUrl = String(reader.result || '');
+                        const base64 = dataUrl.split(',')[1] || '';
+                        resolve({
+                            thumbUrl: dataUrl,
+                            mime: file.type || 'image/jpeg',
+                            data: base64
+                        });
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            async function handleImageFile(file) {
+                if (!file) return;
+                if (file.type && !file.type.startsWith('image/')) {
+                    showToast('يرجى اختيار ملف صورة صالح');
+                    return;
+                }
+
+                hideWhatsappHome();
+                visionPanel.classList.remove('hidden');
+                visionLoading.classList.remove('hidden');
+                visionDoneMsg.classList.add('hidden');
+                resultCard.classList.add('hidden');
+                unknownCard.classList.add('hidden');
+                setProgress(0, 'جاري قراءة الآيسي وتحديد المساحة...');
+
+                try {
+                    const payload = await fileToImageData(file);
+                    visionThumb.src = payload.thumbUrl;
+                    startProgressSimulation();
+
+                    const { parsed } = await identifyByAmigo('', payload);
+                    stopProgressSimulation();
+                    setProgress(100, 'اكتمل الفحص');
+
+                    setTimeout(() => {
+                        visionLoading.classList.add('hidden');
+
+                        const detectedCode = parsed ? cleanInputCode(parsed.code || '') : '';
+                        if (!detectedCode) {
+                            visionDoneMsg.textContent = 'رقم الآيسي غير واضح في الصورة — لم يتم تخمين أي رقم. صوّر الآيسي عن قرب وبإضاءة أوضح.';
+                            visionDoneMsg.classList.remove('hidden');
+                            return;
+                        }
+
+                        codeInput.value = detectedCode;
+                        clearBtn.classList.remove('hidden');
+
+                        const localMatch = localAmigoLookup(detectedCode);
+                        if (localMatch) {
+                            visionDoneMsg.textContent = 'تمت قراءة الآيسي المرفوع وتحديد المساحة بنجاح';
+                            visionDoneMsg.classList.remove('hidden');
+                            renderResult(localMatch);
+                            return;
+                        }
+
+                        if (parsed && parsed.known === true && parsed.rom) {
+                            visionDoneMsg.textContent = 'تمت قراءة الآيسي المرفوع وتحديد المساحة بنجاح';
+                            visionDoneMsg.classList.remove('hidden');
+                            renderResult({
+                                code: detectedCode,
+                                brand: parsed.brand || 'AMIGO',
+                                rom: parsed.rom,
+                                ram: parsed.ram || 'لا يوجد (منفصلة)',
+                                isCombo: Boolean(parsed.isCombo)
+                            });
+                        } else {
+                            visionDoneMsg.textContent = 'تمت قراءة الرقم (' + detectedCode + ') فقط، لكن مساحته غير مؤكدة — لا يتم التخمين.';
+                            visionDoneMsg.classList.remove('hidden');
+                            renderUnknown('تمت قراءة الآيسي (' + detectedCode + ') — المساحة غير مؤكدة ولا يوجد تخمين');
+                        }
+                    }, 180);
+                } catch (err) {
+                    stopProgressSimulation();
+                    visionLoading.classList.add('hidden');
+                    visionDoneMsg.textContent = (err && err.message) ? err.message : 'حدث خطأ أثناء الاتصال بالسيرفر، يرجى المحاولة مرة أخرى.';
+                    visionDoneMsg.classList.remove('hidden');
+                }
+            }
+
+            imageUpload.addEventListener('click', function () {
+                this.value = '';
+            });
+
+            imageUpload.addEventListener('change', function (e) {
+                const file = e.target.files && e.target.files[0];
+                if (file) {
+                    handleImageFile(file);
+                }
+            });
+
+            ['dragenter', 'dragover'].forEach((evtName) => {
+                searchCard.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    cameraBtnWrap.classList.add('drag-over');
+                });
+            });
+            ['dragleave', 'drop'].forEach((evtName) => {
+                searchCard.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    cameraBtnWrap.classList.remove('drag-over');
+                });
+            });
+            searchCard.addEventListener('drop', (e) => {
+                const files = e.dataTransfer && e.dataTransfer.files;
+                if (files && files.length > 0) {
+                    handleImageFile(files[0]);
+                }
+            });
+
+            document.addEventListener('paste', (e) => {
+                const items = e.clipboardData && e.clipboardData.items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type.indexOf('image') !== -1) {
+                        const file = items[i].getAsFile();
+                        if (file) {
+                            e.preventDefault();
+                            handleImageFile(file);
+                            break;
+                        }
+                    }
+                }
+            });
+
+            function isFullscreen() {
+                return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+            }
+
+            function updateFullscreenIcon() {
+                if (isFullscreen()) {
+                    fsEnterIcon.classList.add('hidden');
+                    fsExitIcon.classList.remove('hidden');
+                } else {
+                    fsEnterIcon.classList.remove('hidden');
+                    fsExitIcon.classList.add('hidden');
+                }
+            }
+
+            const serverBtn = document.getElementById('serverBtn');
+            const serverPanel = document.getElementById('serverPanel');
+            const serverKeyInput = document.getElementById('serverKeyInput');
+            const serverStatus = document.getElementById('serverStatus');
+
+            function setServerStatus(msg, ok) {
+                serverStatus.textContent = msg;
+                serverStatus.className = 'text-xs font-bold rounded-lg px-2.5 py-2 ' + (ok ? 'bg-[#E0F2F1] text-[#00695C]' : 'bg-red-50 text-red-700');
+            }
+
+            serverBtn.addEventListener('click', () => {
+                const saved = getAmigoKey();
+                serverKeyInput.value = saved;
+                setServerStatus(saved ? 'فيه رابط محفوظ على الجهاز' : 'مفيش رابط محفوظ', Boolean(saved));
+                serverPanel.classList.remove('hidden');
+            });
+            document.getElementById('serverCloseBtn').addEventListener('click', () => {
+                serverPanel.classList.add('hidden');
+            });
+            document.getElementById('serverSaveBtn').addEventListener('click', () => {
+                const k = serverKeyInput.value.trim();
+                if (!k) { setServerStatus('اكتب الرابط الأول', false); return; }
+                setSavedChannel('');
+                if (setAmigoKey(k)) setServerStatus('اتحفظ على الجهاز ✔', true);
+                else setServerStatus('المتصفح مانعش الحفظ', false);
+            });
+            document.getElementById('serverClearBtn').addEventListener('click', () => {
+                clearAmigoKey();
+                serverKeyInput.value = '';
+                setServerStatus('اتمسح من الجهاز', true);
+            });
+            document.getElementById('serverCheckBtn').addEventListener('click', async () => {
+                const k = serverKeyInput.value.trim();
+                if (!k) { setServerStatus('اكتب الرابط الأول', false); return; }
+                setServerStatus('جاري التشيك...', true);
+                try {
+                    await runAmigoEngine(k, [{ text: 'Reply with OK only.' }]);
+                    setServerStatus('الرابط شغال ✔', true);
+                } catch (e) {
+                    setServerStatus('فشل: ' + ((e && e.message) || 'تعذّر الاتصال بالسيرفر، يرجى المحاولة مرة أخرى.'), false);
+                }
+            });
+
+            fullscreenBtn.addEventListener('click', async () => {
+                const docEl = document.documentElement;
+                try {
+                    if (!isFullscreen()) {
+                        if (docEl.requestFullscreen) {
+                            await docEl.requestFullscreen();
+                        } else if (docEl.webkitRequestFullscreen) {
+                            await docEl.webkitRequestFullscreen();
+                        } else {
+                            showToast('أضف الصفحة للشاشة الرئيسية لوضع الشاشة الكاملة');
+                        }
+                    } else {
+                        if (document.exitFullscreen) {
+                            await document.exitFullscreen();
+                        } else if (document.webkitExitFullscreen) {
+                            await document.webkitExitFullscreen();
+                        }
+                    }
+                } catch (e) {
+                    showToast('أضف الصفحة للشاشة الرئيسية لوضع الشاشة الكاملة');
+                }
+            });
+
+            document.addEventListener('fullscreenchange', updateFullscreenIcon);
+            document.addEventListener('webkitfullscreenchange', updateFullscreenIcon);
+        })();
+    </script>
 </body>
 </html>
